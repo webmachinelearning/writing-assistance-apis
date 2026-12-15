@@ -1837,11 +1837,11 @@ Every [=interface=] [=interface/including=] the {{DestroyableModel}} interface m
 
   1. [=In parallel=]:
 
-    1. Let |availability| be the result of performing |getAvailability| given |options|.
+    1. Let |rawAvailability| be the result of performing |getAvailability| given |options|.
 
        <p class="note">This can mutate |options|.
 
-    1. <span id="step-create-download-masking"></span>Set |availability| to the result of [=masking AI model availability=] given |availability| and |options|.
+    1. <span id="step-create-download-masking"></span>Let |availability| be the result of [=masking AI model availability=] given |rawAvailability| and |options|.
 
     1. Switch on |availability|:
 
@@ -1890,7 +1890,7 @@ Every [=interface=] [=interface/including=] the {{DestroyableModel}} interface m
 
             <p class="note">The case where the user cancels the download after it starts is handled later, as part of the download loop.
 
-          1. Let |startDownloadResult| be the result of performing |startDownload| given |options|.
+          1. Let |startDownloadResult| be the result of performing |startDownload| given |options| if |rawAvailability| is "{{Availability/downloadable}}"; otherwise true.
 
           1. If |startDownloadResult| is false, then:
 
@@ -1932,7 +1932,7 @@ Every [=interface=] [=interface/including=] the {{DestroyableModel}} interface m
 
             1. If the [=monotonic clock=]'s [=monotonic clock/unsafe current time=] minus |lastProgressTime| is greater than 50 ms, or |bytesSoFar| equals |totalBytes|, then:
 
-              1. Let |rawProgressFraction| be |bytesSoFar| divided by |totalBytes|.
+              1. Let |rawProgressFraction| be 1 if |totalBytes| is 0; otherwise |bytesSoFar| divided by |totalBytes|.
 
               1. Let |progressFraction| be [$floor$](|rawProgressFraction| &times; 65,536) &divide; 65,536.
 
@@ -2344,7 +2344,7 @@ Every [=interface=] [=interface/including=] the {{DestroyableModel}} interface m
 <div algorithm>
   To <dfn>mask AI model availability</dfn> given an {{Availability}}-or-null |availability| and an [=ordered map=] |options|:
 
-  1. <span id="step-download-masking"></span>If |availability| is "{{Availability/available}}" or "{{Availability/downloading}}", and if [[#privacy-availability-masking|download masking]] is needed to protect the user's privacy, the user agent should set |availability| to "{{Availability/downloadable}}", or to "{{Availability/unavailable}}" if it would not be able to [=model availability/support=] |options| after a not-currently-ongoing download.
+  1. <span id="step-download-masking"></span>If |availability| is "{{Availability/available}}" or "{{Availability/downloading}}", and if [[#privacy-availability-masking|download masking]] is needed to protect the user's privacy, then the user agent should set |availability| to "{{Availability/downloadable}}", or to "{{Availability/unavailable}}" if it would not be able to [=model availability/support=] the operation described by |options| after a not-currently-ongoing download.
 
   1. Return |availability|.
 </div>
@@ -2484,7 +2484,7 @@ For example, if the user agent uses a single model, with no separately-downloada
 
 <h4 id="privacy-availability-masking">Download masking</h4>
 
-One of the specification's mitigations is to suggest that the user agent mask the current download status by returning "{{Availability/downloadable}}" even if the actual download status is "{{Availability/available}}" or "{{Availability/downloading}}". This is done as part of <a href="#step-download-masking">this step</a> in the [=mask AI model availability=] algorithm, which is used by both the `availability()` and `create()` APIs. As part of <a href="#step-create-download-masking">this step</a> in [=create an AI model object=], a masked model goes through the same steps as one that actually needs downloading, which require [=user activation=] and can involve a <a href="#step-fake-download">fake download</a>, so that `create()` does not reveal the true download status either.
+One of the specification's mitigations is to suggest that the user agent mask the current download status by returning "{{Availability/downloadable}}" even if the actual download status is "{{Availability/available}}" or "{{Availability/downloading}}". This is done as part of <a href="#step-download-masking">this step</a> in the [=mask AI model availability=] algorithm, which is used by both the `availability()` and `create()` APIs. As part of <a href="#step-create-download-masking">this step</a> in [=create an AI model object=], a masked model goes through the same download steps as one that actually needs downloading, which require [=user activation=] and can involve a <a href="#step-fake-download">fake download</a>, so that `create()` does not reveal the true download status either.
 
 Because implementation strategies differ (e.g. in how many bits they expose), and other mitigations such as permission prompts are available, a specific masking scheme is not mandated. For APIs where the user agent believes such masking is necessary, a suggested heuristic is to mask by default, subject to a masking state that is established for each (API, options, [=storage key=]) tuple. This state can be set to "unmasked" once a web page in a given [=storage key=] calls the relevant `create()` method with a given set of options, and successfully starts a download or creates a model object. Since [=create an AI model object=] has stronger requirements (see [[#privacy-availability-creation]]), this ensures that web pages only get access to the true download status after taking a more costly and less-repeatable action.
 
@@ -2495,7 +2495,7 @@ If the user agent would not be able to support the operation after a download, f
 
 <h4 id="privacy-availability-creation">Creation-time friction</h4>
 
-The mitigation described in [[#privacy-availability-masking]] works against attempts to silently fingerprint using the `availability()` methods. The specification also contains requirements to prevent `create()` from being used for fingerprinting, by introducing enough friction into the process to make it impractical:
+In addition to [[#privacy-availability-masking]], the specification contains requirements to prevent `create()` from being used for fingerprinting, by introducing enough friction into the process to make it impractical:
 
 * [=Create an AI model object=] requires [=user activation=] when it would initiate a download, including when [[#privacy-availability-masking|download masking]] reports the availability as "{{Availability/downloadable}}".
 * [=Create an AI model object=] allows the user agent to prompt the user for permission, or to implicitly reject download attempts based on previous signals (such as an observed pattern of abuse).
