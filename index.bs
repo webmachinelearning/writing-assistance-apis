@@ -1841,7 +1841,7 @@ Every [=interface=] [=interface/including=] the {{DestroyableModel}} interface m
 
        <p class="note">This can mutate |options|.
 
-    1. <span id="step-create-download-masking"></span>If <a href="#step-download-masking">download masking</a> would set |availability| to "{{Availability/unavailable}}", then set |availability| to "{{Availability/unavailable}}".
+    1. <span id="step-create-download-masking"></span>Set |availability| to the result of [=masking AI model availability=] given |availability| and |options|.
 
     1. Switch on |availability|:
 
@@ -1910,7 +1910,7 @@ Every [=interface=] [=interface/including=] the {{DestroyableModel}} interface m
               <p>This prevents the web developer-perceived progress from suddenly jumping from 0% to 90%, and then taking a long time to go from 90% to 100%. It also provides some protection against the (admittedly not very powerful) fingerprinting vector of measuring the current download progress across multiple sites.
              </div>
 
-             <p id="step-fake-download">If the actual number of bytes necessary to download is 0, but the user agent is faking a download for the reasons described in [[#privacy]] (notably [[#privacy-language-availability]]), then set this number to an [=implementation-defined=] value that helps with the download faking.
+             <p id="step-fake-download">If the actual number of bytes necessary to download is 0, but the user agent is faking a download for the reasons described in [[#privacy]] (notably [[#privacy-language-availability]] or [[#privacy-availability-masking]]), then set this number to an [=implementation-defined=] value that helps with the download faking.
 
           1. Let |lastProgressFraction| be 0.
 
@@ -2332,13 +2332,21 @@ Every [=interface=] [=interface/including=] the {{DestroyableModel}} interface m
 
     1. Let |availability| be the result of |compute| given |options|.
 
-    1. <span id="step-download-masking"></span>If |availability| is "{{Availability/available}}" or "{{Availability/downloading}}", and if [[#privacy-availability-masking|download masking]] is needed to protect the user's privacy, the user agent should set |availability| to "{{Availability/downloadable}}", or to "{{Availability/unavailable}}" if it would not be able to [=model availability/support=] |options| after a not-currently-ongoing download.
+    1. Set |availability| to the result of [=masking AI model availability=] given |availability| and |options|.
 
     1. [=Queue a global task=] on the [=AI task source=] given |global| to perform the following steps:
 
       1. If |availability| is null, then [=reject=] |promise| with an "{{UnknownError}}" {{DOMException}}.
 
       1. Otherwise, [=resolve=] |promise| with |availability|.
+</div>
+
+<div algorithm>
+  To <dfn>mask AI model availability</dfn> given an {{Availability}}-or-null |availability| and an [=ordered map=] |options|:
+
+  1. <span id="step-download-masking"></span>If |availability| is "{{Availability/available}}" or "{{Availability/downloading}}", and if [[#privacy-availability-masking|download masking]] is needed to protect the user's privacy, the user agent should set |availability| to "{{Availability/downloadable}}", or to "{{Availability/unavailable}}" if it would not be able to [=model availability/support=] |options| after a not-currently-ongoing download.
+
+  1. Return |availability|.
 </div>
 
 <div algorithm>
@@ -2476,11 +2484,11 @@ For example, if the user agent uses a single model, with no separately-downloada
 
 <h4 id="privacy-availability-masking">Download masking</h4>
 
-One of the specification's mitigations is to suggest that the user agent mask the current download status by returning "{{Availability/downloadable}}" even if the actual download status is "{{Availability/available}}" or "{{Availability/downloading}}". This is done as part of <a href="#step-download-masking">this step</a> in the [=compute AI model availability=] algorithm which backs the `availability()` APIs.
+One of the specification's mitigations is to suggest that the user agent mask the current download status by returning "{{Availability/downloadable}}" even if the actual download status is "{{Availability/available}}" or "{{Availability/downloading}}". This is done as part of <a href="#step-download-masking">this step</a> in the [=mask AI model availability=] algorithm, which is used by both the `availability()` and `create()` APIs. As part of <a href="#step-create-download-masking">this step</a> in [=create an AI model object=], a masked model goes through the same steps as one that actually needs downloading, which require [=user activation=] and can involve a <a href="#step-fake-download">fake download</a>, so that `create()` does not reveal the true download status either.
 
 Because implementation strategies differ (e.g. in how many bits they expose), and other mitigations such as permission prompts are available, a specific masking scheme is not mandated. For APIs where the user agent believes such masking is necessary, a suggested heuristic is to mask by default, subject to a masking state that is established for each (API, options, [=storage key=]) tuple. This state can be set to "unmasked" once a web page in a given [=storage key=] calls the relevant `create()` method with a given set of options, and successfully starts a download or creates a model object. Since [=create an AI model object=] has stronger requirements (see [[#privacy-availability-creation]]), this ensures that web pages only get access to the true download status after taking a more costly and less-repeatable action.
 
-If the user agent would not be able to support the operation after a download, for example because storage or network policy would block that download (see [[#security-disk-space]]), then the masked status is "{{Availability/unavailable}}" instead, in both `availability()` and `create()` (as part of <a href="#step-create-download-masking">this step</a> in [=create an AI model object=]). Otherwise, web pages could distinguish already-downloaded capabilities from ones whose download is blocked, for example by calling `create()` without [=user activation=], which would succeed for the former and fail for the latter. With this masking, reporting "{{Availability/unavailable}}" in such cases exposes only coarse information about the user's storage or network state.
+If the user agent would not be able to support the operation after a download, for example because storage or network policy would block that download (see [[#security-disk-space]]), then the masked status is "{{Availability/unavailable}}" instead. This exposes only coarse information about the user's storage or network state, and not whether the necessary capabilities have already been downloaded.
 
 <!-- Main text reference: #step-download-masking, #step-create-download-masking -->
 <strong>Implementations which use such a [=storage key=]-based masking scheme must ensure that the masking state is reset when other storage for that origin is reset.</strong>
@@ -2489,7 +2497,7 @@ If the user agent would not be able to support the operation after a download, f
 
 The mitigation described in [[#privacy-availability-masking]] works against attempts to silently fingerprint using the `availability()` methods. The specification also contains requirements to prevent `create()` from being used for fingerprinting, by introducing enough friction into the process to make it impractical:
 
-* [=Create an AI model object=] both requires and consumes [=user activation=], when it would initiate a download.
+* [=Create an AI model object=] requires [=user activation=] when it would initiate a download, including when [[#privacy-availability-masking|download masking]] reports the availability as "{{Availability/downloadable}}".
 * [=Create an AI model object=] allows the user agent to prompt the user for permission, or to implicitly reject download attempts based on previous signals (such as an observed pattern of abuse).
 * [=Create an AI model object=] is gated on an per-API [=policy-controlled feature=], which means that only top-level origins and their delegates can use the API.
 
