@@ -2070,7 +2070,7 @@ Every [=interface=] [=interface/including=] the {{DestroyableModel}} interface m
 
       1. Abort these steps.
 
-    1. Let |model| be the result of performing |create| given |promise|'s [=relevant global object=] and |options|.
+    1. Let |model| be the result of performing |create| given |promise|'s [=relevant realm=] and |options|.
 
     1. [=Assert=]: |model| [=implements=] an [=interface=] that [=interface/includes=] {{DestroyableModel}}.
 
