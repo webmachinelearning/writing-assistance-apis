@@ -864,9 +864,9 @@ enum WriterLength { "short", "medium", "long" };
 
   1. If the user agent [=model availability/currently supports=] writing text with the tone described by |tone|, in the format described by |format|, and with the length guidance given by |length|, then return "{{Availability/available}}".
 
-  1. If the user agent believes it will be able to [=model availability/support=] writing text according to |type|, |format|, and |length|, but only after finishing a download that is already ongoing, then return "{{Availability/downloading}}".
+  1. If the user agent believes it will be able to [=model availability/support=] writing text according to |tone|, |format|, and |length|, but only after finishing a download that is already ongoing, then return "{{Availability/downloading}}".
 
-  1. If the user agent believes it will be able to [=model availability/support=] writing text according to |type|, |format|, and |length|, but only after performing a not-currently-ongoing download, then return "{{Availability/downloadable}}".
+  1. If the user agent believes it will be able to [=model availability/support=] writing text according to |tone|, |format|, and |length|, but only after performing a not-currently-ongoing download, then return "{{Availability/downloadable}}".
 
   1. Otherwise, return "{{Availability/unavailable}}".
 </div>
@@ -1379,9 +1379,9 @@ enum RewriterLength { "as-is", "shorter", "longer" };
 
   1. If the user agent [=model availability/currently supports=] rewriting text with the tone modification described by |tone|, in the format described by |format|, and with the length modification given by |length|, then return "{{Availability/available}}".
 
-  1. If the user agent believes it will be able to [=model availability/support=] rewriting text according to |type|, |format|, and |length|, but only after finishing a download that is already ongoing, then return "{{Availability/downloading}}".
+  1. If the user agent believes it will be able to [=model availability/support=] rewriting text according to |tone|, |format|, and |length|, but only after finishing a download that is already ongoing, then return "{{Availability/downloading}}".
 
-  1. If the user agent believes it will be able to [=model availability/support=] rewriting text according to |type|, |format|, and |length|, but only after performing a not-currently-ongoing download, then return "{{Availability/downloadable}}".
+  1. If the user agent believes it will be able to [=model availability/support=] rewriting text according to |tone|, |format|, and |length|, but only after performing a not-currently-ongoing download, then return "{{Availability/downloadable}}".
 
   1. Otherwise, return "{{Availability/unavailable}}".
 </div>
