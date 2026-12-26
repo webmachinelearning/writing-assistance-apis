@@ -2392,7 +2392,7 @@ A <dfn>language availabilities triple</dfn> is a [=struct=] with the following [
 
       1. <span id="language-tag-completeness-implementation-defined"></span> [=set/Append=] |languageTag| to one of the three sets. Which of the sets to append to is [=implementation-defined=], and should be guided by considerations similar to that of [$LookupMatchingLocaleByBestFit$] in terms of keeping "best fallback languages" together.
 
-    1. Return |partition|.
+  1. Return |partition|.
 </div>
 
 <div algorithm>
