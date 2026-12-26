@@ -2337,6 +2337,8 @@ Every [=interface=] [=interface/including=] the {{DestroyableModel}} interface m
       1. If |availability| is null, then [=reject=] |promise| with an "{{UnknownError}}" {{DOMException}}.
 
       1. Otherwise, [=resolve=] |promise| with |availability|.
+
+  1. Return |promise|.
 </div>
 
 <div algorithm>
