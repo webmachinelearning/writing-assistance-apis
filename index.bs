@@ -2414,7 +2414,7 @@ A <dfn>language availabilities triple</dfn> is a [=struct=] with the following [
 
         1. [=list/Replace=] |language| with |bestMatch|.\[[locale]] in |requestedLanguages|.
 
-        1. Set |availability| to the [=Availability/minimum availability=] given |availability| and |availabilityToCheck|.
+        1. Set |availability| to the [=Availability/minimum availability=] given « |availability|, |availabilityToCheck| ».
 
         1. Set |unavailable| to false.
 
