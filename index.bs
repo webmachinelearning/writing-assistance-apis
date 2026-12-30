@@ -425,7 +425,7 @@ The <dfn attribute for="Summarizer">inputQuota</dfn> getter steps are to return 
 
     <p class="note">In reality, we expect that implementations will check the input usage against the quota as part of the same call into the model as the summarization itself. The steps are only separated in the specification for ease of understanding.
 
-  1. In an [=implementation-defined=] manner, subject to the following guidelines, begin the processs of summarizing |input| into a string.
+  1. In an [=implementation-defined=] manner, subject to the following guidelines, begin the process of summarizing |input| into a string.
 
      If they are non-null, |sharedContext| and |context| should be used to aid in the summarization by providing context on how the web developer wishes the input to be summarized.
 
@@ -1004,7 +1004,7 @@ The <dfn attribute for="Writer">inputQuota</dfn> getter steps are to return [=th
 
     1. Return.
 
-  1. In an [=implementation-defined=] manner, subject to the following guidelines, begin the processs of writing to a string, based on the writing task specified in |input|.
+  1. In an [=implementation-defined=] manner, subject to the following guidelines, begin the process of writing to a string, based on the writing task specified in |input|.
 
      If they are non-null, |sharedContext| and |context| should be used to aid in the writing by providing context on how the web developer wishes the writing task to be performed.
 
@@ -1519,7 +1519,7 @@ The <dfn attribute for="Rewriter">inputQuota</dfn> getter steps are to return [=
 
     1. Return.
 
-  1. In an [=implementation-defined=] manner, subject to the following guidelines, begin the processs of rewriting |input| into a string.
+  1. In an [=implementation-defined=] manner, subject to the following guidelines, begin the process of rewriting |input| into a string.
 
      If they are non-null, |sharedContext| and |context| should be used to aid in the rewriting by providing context on how the web developer wishes the rewriting task to be performed.
 
@@ -2521,7 +2521,7 @@ The simplest of these is to treat model downloads like most other stored resourc
 
 A slight variant of this is to re-download the model every time it is requested by a new [=storage key=], while re-using the on-disk storage. This still uses the user's time and bandwidth, but at least saves on disk space.
 
-Going further, a user agent could attempt to fake the download for new [=storage keys=] by just waiting for a similar amount of time as the real download originally took. This then only spends the user's time, sparing their bandwidth and disk space. However, this is less private than the above alternatives, due to the presence of network side channels. For example, a web page could attempt to detect the fake downloads by issuing network requests concurrent to the `create()` call, and noting that there is no change to network throughouput. The scheme of remembering the time the real download originally took can also be dangerous, as the first site to initiate the download could attempt to artificially inflate this time (using concurrent network requests) in order to communicate information to other sites that will initiate a fake download in the future, from which they can read the time taken. Nevertheless, something along these lines might be useful in some cases, implemented with caution and combined with other mitigations.
+Going further, a user agent could attempt to fake the download for new [=storage keys=] by just waiting for a similar amount of time as the real download originally took. This then only spends the user's time, sparing their bandwidth and disk space. However, this is less private than the above alternatives, due to the presence of network side channels. For example, a web page could attempt to detect the fake downloads by issuing network requests concurrent to the `create()` call, and noting that there is no change to network throughput. The scheme of remembering the time the real download originally took can also be dangerous, as the first site to initiate the download could attempt to artificially inflate this time (using concurrent network requests) in order to communicate information to other sites that will initiate a fake download in the future, from which they can read the time taken. Nevertheless, something along these lines might be useful in some cases, implemented with caution and combined with other mitigations.
 
 <h3 id="privacy-language-availability">Sensitive language availability</h3>
 
