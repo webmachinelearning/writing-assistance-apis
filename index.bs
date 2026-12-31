@@ -162,7 +162,7 @@ enum PerformancePreference { "auto", "speed", "capability" };
 
     1. [=Assert=]: |requested| is greater than |quota|. (That is how we reached this error branch.)
 
-    1. Return a [=quota exceeded error information=] whose [=QuotaExceededError/requested=] is |requested| and [=QuotaExceededError/quota=] is |quota|.
+    1. Return a [=quota exceeded error information=] whose [=quota exceeded error information/requested=] is |requested| and [=quota exceeded error information/quota=] is |quota|.
 
   1. If initialization failed for any other reason, then return a [=DOMException error information=] whose [=DOMException error information/name=] is "{{OperationError}}" and whose [=DOMException error information/details=] contain appropriate detail.
 
@@ -780,7 +780,7 @@ enum WriterLength { "short", "medium", "long" };
 
     1. [=Assert=]: |requested| is greater than |quota|. (That is how we reached this error branch.)
 
-    1. Return a [=quota exceeded error information=] whose [=QuotaExceededError/requested=] is |requested| and [=QuotaExceededError/quota=] is |quota|.
+    1. Return a [=quota exceeded error information=] whose [=quota exceeded error information/requested=] is |requested| and [=quota exceeded error information/quota=] is |quota|.
 
   1. If initialization failed for any other reason, then return a [=DOMException error information=] whose [=DOMException error information/name=] is "{{OperationError}}" and whose [=DOMException error information/details=] contain appropriate detail.
 
@@ -1295,7 +1295,7 @@ enum RewriterLength { "as-is", "shorter", "longer" };
 
     1. [=Assert=]: |requested| is greater than |quota|. (That is how we reached this error branch.)
 
-    1. Return a [=quota exceeded error information=] whose [=QuotaExceededError/requested=] is |requested| and [=QuotaExceededError/quota=] is |quota|.
+    1. Return a [=quota exceeded error information=] whose [=quota exceeded error information/requested=] is |requested| and [=quota exceeded error information/quota=] is |quota|.
 
   1. If initialization failed for any other reason, then return a [=DOMException error information=] whose [=DOMException error information/name=] is "{{OperationError}}" and whose [=DOMException error information/details=] contain appropriate detail.
 
