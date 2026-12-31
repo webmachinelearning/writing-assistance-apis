@@ -324,7 +324,7 @@ Every {{Summarizer}} has an <dfn for="Summarizer">expected context languages</df
 
 Every {{Summarizer}} has an <dfn for="Summarizer">output language</dfn>, a [=string=] or null, set during creation.
 
-Every {{Summarizer}} has a <dfn for="Summarizer">input quota</dfn>, a number, set during creation.
+Every {{Summarizer}} has an <dfn for="Summarizer">input quota</dfn>, a number, set during creation.
 
 <hr>
 
@@ -908,7 +908,7 @@ Every {{Writer}} has an <dfn for="Writer">expected context languages</dfn>, a <c
 
 Every {{Writer}} has an <dfn for="Writer">output language</dfn>, a [=string=] or null, set during creation.
 
-Every {{Writer}} has a <dfn for="Writer">input quota</dfn>, a number, set during creation.
+Every {{Writer}} has an <dfn for="Writer">input quota</dfn>, a number, set during creation.
 
 <hr>
 
@@ -1423,7 +1423,7 @@ Every {{Rewriter}} has an <dfn for="Rewriter">expected context languages</dfn>, 
 
 Every {{Rewriter}} has an <dfn for="Rewriter">output language</dfn>, a [=string=] or null, set during creation.
 
-Every {{Rewriter}} has a <dfn for="Rewriter">input quota</dfn>, a number, set during creation.
+Every {{Rewriter}} has an <dfn for="Rewriter">input quota</dfn>, a number, set during creation.
 
 <hr>
 
